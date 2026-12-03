@@ -1,18 +1,21 @@
 /* Brick Breaker styles. Colours live in the :root variables below, so you can re-theme the whole game from one place. */
+/* THEME: Neon Arcade (purple / hot pink / cyan) (colours + look updated; layout/behaviour unchanged unless noted below). */
 /* Layout is mobile-first: the field is min(96vw, 480px) wide, so it shrinks to fit any phone and stops growing on desktop. */
 /* (The field itself is drawn on a <canvas> by script.js — its colours are defined at the top of script.js, not here.) */
 
 /* Design tokens. --w is the width of the field and of the controls around it. */
 :root {
-  --bg: #0b1220;
-  --card: #131c31;
-  --line: #24304d;
-  --text: #e8eefc;
-  --muted: #93a0bd;
-  --accent: #4f8cff;
-  --pink: #ff6b9a;
+  --bg: #12062b;
+  --card: #1f0d4a;
+  --line: #3b1f7a;
+  --text: #f3ecff;
+  --muted: #a995d6;
+  --accent: #ff3d9a;
+  --pink: #22d3ee;
   --good: #2ea44f;
   --bad: #e5484d;
+  --on-accent: #ffffff;   /* text colour used on accent-coloured buttons */
+  --focus: #ffffff;           /* keyboard focus ring colour */
   --w: min(96vw, 480px);
   /* Width of the field: as wide as --w, but never so wide that the field (4:5, taller than wide) + controls overflow a short screen. */
   --cw: min(var(--w), calc((100vh - 250px) * 0.8));
@@ -30,8 +33,8 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(1200px 600px at 50% -10%, #1b2a55 0%, transparent 60%),
-    linear-gradient(180deg, #0b1220, #0e1730);
+    radial-gradient(1200px 600px at 50% -10%, #4a1a8a 0%, transparent 60%),
+    linear-gradient(180deg, #12062b, #1a0a3d);
   touch-action: manipulation;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
@@ -45,30 +48,30 @@ header { text-align: center; }
 /* Gradient-filled title text. */
 h1 {
   margin: 0; font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: 1px; line-height: 1.1;
-  background: linear-gradient(90deg, #4f8cff, #ff6b9a);
+  background: linear-gradient(90deg, #ff3d9a, #22d3ee);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
 /* Segmented button group (like a radio toggle). aria-pressed="true" marks the chosen button. */
-.seg { display: flex; gap: 4px; padding: 4px; background: #0d1526; border-radius: 12px; border: 1px solid var(--line); width: var(--w); }
+.seg { display: flex; gap: 4px; padding: 4px; background: #150737; border-radius: 12px; border: 1px solid var(--line); width: var(--w); }
 .seg button {
   flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent;
   color: var(--muted); font: inherit; font-weight: 600; cursor: pointer;
 }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
 /* Score · level · lives. */
 .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: var(--cw); min-width: min(var(--w), 260px); }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; text-align: center; }
 .stat b { display: block; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stat span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
-.hud .stat:last-child b { color: #ff9ab9; letter-spacing: 1px; }
+.hud .stat:last-child b { color: #ffd1e8; letter-spacing: 1px; }
 
 /* ---------- field ---------- */
 .board-wrap { position: relative; width: var(--cw); min-width: min(var(--w), 260px); }
 /* The canvas fills the width; script.js sets its height (4:5) and its drawing resolution for sharp pictures. */
 canvas#board {
-  display: block; width: 100%; background: #070b16; border: 3px solid #6a7aa6; border-radius: 12px;
+  display: block; width: 100%; background: #0a0320; border: 3px solid #8a5cff; border-radius: 12px;
   box-shadow: 0 14px 34px rgba(0,0,0,.45);
   touch-action: none;   /* lets a finger drag the paddle instead of scrolling the page */
   cursor: none;         /* hide the mouse pointer over the field — the paddle is your pointer */
@@ -79,22 +82,22 @@ canvas#board {
 .overlay {
   position: absolute; inset: 0; z-index: 10; border-radius: 12px; padding: 16px; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  background: rgba(8,13,26,.88); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .3s both;
+  background: rgba(14,4,36,.9); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .3s both;
 }
 @keyframes fade { from { opacity: 0; } }
 .overlay h3 { margin: 0; font-size: 1.8rem; }
-.overlay p { margin: 0; color: #cdd7f1; line-height: 1.45; font-size: .98rem; }
-.overlay .big { font-size: 2.8rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #ffcf8a; }
+.overlay p { margin: 0; color: #e0d4ff; line-height: 1.45; font-size: .98rem; }
+.overlay .big { font-size: 2.8rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #ffe14d; }
 .overlay .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 .overlay .btn { flex: none; min-width: 150px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.chips span { background: #0d1526; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .85rem; }
+.chips span { background: #150737; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .85rem; }
 
 /* ---------- buttons / scoreboard ---------- */
 .btns { display: flex; gap: 8px; width: var(--cw); min-width: min(var(--w), 260px); }
 .btn {
   flex: 1; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--accent);
-  background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; cursor: pointer;
 }
 .btn.alt { background: transparent; color: var(--text); border-color: var(--line); }
 .btn.full { width: 100%; flex: none; }
@@ -103,13 +106,13 @@ canvas#board {
 .panel h2 { margin: 0 0 12px; font-size: 1rem; color: var(--muted); font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
 /* Scoreboard tiles (3 columns). */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.stats .stat { background: #0d1526; padding: 10px 6px; }
+.stats .stat { background: #150737; padding: 10px 6px; }
 .stats .stat b { font-size: 1.3rem; }
 .hint-text { text-align: center; color: var(--muted); font-size: .8rem; line-height: 1.5; margin: 0; width: var(--w); }
-.hint-text b { color: #cdd7f1; font-weight: 600; }
+.hint-text b { color: #e0d4ff; font-weight: 600; }
 
 /* Keyboard focus ring for buttons. */
-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Respect people who turn off animations in their device settings. */
 @media (prefers-reduced-motion: reduce) { .overlay { animation: none; } }
@@ -153,3 +156,10 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .app { gap: 8px; }
   :root { --cw: min(var(--w), calc((100dvh - 255px) * 0.8)); }
 }
+
+/* ---------- THEME EXTRAS: Neon Arcade (purple / hot pink / cyan) ----------
+   Extra styling that gives this game its own personality. Safe to delete if you ever want the plain look back. */
+h1 { text-transform: uppercase; letter-spacing: 3px; font-weight: 900; filter: drop-shadow(0 0 10px rgba(255,61,154,.45)); }
+canvas#board { box-shadow: 0 0 0 1px rgba(255,61,154,.4), 0 0 30px rgba(139,92,246,.55), 0 14px 34px rgba(0,0,0,.45); }
+.stat { border-color: #4b2a96; box-shadow: inset 0 0 14px rgba(139,92,246,.18); }
+.btn:not(.alt) { box-shadow: 0 0 16px rgba(255,61,154,.35); }

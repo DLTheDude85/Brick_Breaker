@@ -55,14 +55,14 @@
   ];
 
   // Brick colours by how many hits are left. Power-up looks are defined in POWERS.
-  const BRICK_COL = { 1: '#4f8cff', 2: '#2ea44f', 3: '#e5484d' };
+  const BRICK_COL = { 1: '#22d3ee', 2: '#facc15', 3: '#ff3d9a' };   // neon cyan / yellow / hot pink
   const POWERS = {
-    wide:  { letter: 'W', color: '#4f8cff', weight: 30 },  // paddle gets wider
-    multi: { letter: 'M', color: '#ffcf8a', weight: 25 },  // ball splits into three
-    slow:  { letter: 'S', color: '#5ee6a8', weight: 25 },  // ball slows down for a while
-    life:  { letter: '+', color: '#ff6b9a', weight: 10 }   // extra life
+    wide:  { letter: 'W', color: '#8b5cf6', weight: 30 },  // paddle gets wider
+    multi: { letter: 'M', color: '#ffa94d', weight: 25 },  // ball splits into three
+    slow:  { letter: 'S', color: '#4ade80', weight: 25 },  // ball slows down for a while
+    life:  { letter: '+', color: '#ff8fc8', weight: 10 }   // extra life
   };
-  const COL = { field: '#070b16', paddle: '#e8eefc', ball: '#ffffff', text: '#cdd7f1' };
+  const COL = { field: '#0a0320', paddle: '#f3ecff', ball: '#ffffff', text: '#e0d4ff' };
 
   /* ---------------------------------------------------------------
      Tiny helpers
@@ -475,7 +475,7 @@
 
     // Paddle (glows blue while "wide" is active).
     const pw = padW();
-    ctx.fillStyle = S.fx.wide > 0 ? '#8fb4ff' : COL.paddle;
+    ctx.fillStyle = S.fx.wide > 0 ? '#c4b5fd' : COL.paddle;
     roundRect(S.paddle.x - pw / 2, PAD_Y, pw, PAD_H, 6);
 
     // Balls (pale green while "slow" is active).
